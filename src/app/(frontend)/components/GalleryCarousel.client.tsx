@@ -42,14 +42,14 @@ export default function GalleryCarousel({ items, linkHref }: Props) {
                   muted
                   playsInline
                   className="h-full w-full object-cover transition-transform group-hover:scale-105"
-                  src={getMediaUrl(`/media/${m.filename}`)}
+                  src={getMediaUrl((m as any)?.url || `/media/${m.filename}`)}
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   alt={m.alt || 'Media'}
                   className="h-full w-full object-cover transition-transform group-hover:scale-105"
-                  src={getMediaUrl(`/media/${m.filename}`)}
+                  src={getMediaUrl((m as any)?.url || `/media/${m.filename}`)}
                 />
               )}
             </div>
@@ -96,14 +96,14 @@ export default function GalleryCarousel({ items, linkHref }: Props) {
                   controls
                   playsInline
                   className="mx-auto h-full max-h-[75vh] w-auto max-w-full object-contain"
-                  src={getMediaUrl(`/media/${active.filename}`)}
+                  src={getMediaUrl((active as any)?.url || `/media/${active.filename}`)}
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   alt={active.alt || 'Media preview'}
                   className="mx-auto h-full max-h-[75vh] w-auto max-w-full object-contain"
-                  src={getMediaUrl(`/media/${active.filename}`)}
+                  src={getMediaUrl((active as any)?.url || `/media/${active.filename}`)}
                 />
               )}
             </div>

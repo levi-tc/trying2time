@@ -1,10 +1,10 @@
 // storage-adapter-import-placeholder
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { azureStorage } from '@payloadcms/storage-azure'
 
 import sharp from 'sharp' // sharp-import
 import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
-import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
@@ -71,20 +71,17 @@ export default buildConfig({
   plugins: [
     ...plugins,
     // storage-adapter-placeholder
-  ],
-  email: nodemailerAdapter({
-    defaultFromAddress: process.env.SMTP_FROM || 'no-reply@localhost',
-    defaultFromName: process.env.SMTP_FROM_NAME || 'Antidrog',
-    transportOptions: {
-      host: process.env.SMTP_HOST,
-      port: process.env.SMTP_PORT ? Number(process.env.SMTP_PORT) : 587,
-      secure: process.env.SMTP_SECURE === 'true',
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+    azureStorage({
+      collections: {
+        media: true,
       },
-    },
-  }),
+      allowContainerCreate: process.env.AZURE_STORAGE_ALLOW_CONTAINER_CREATE === 'true',
+      baseURL: process.env.AZURE_STORAGE_ACCOUNT_BASEURL as string,
+      connectionString: process.env.AZURE_STORAGE_CONNECTION_STRING as string,
+      containerName: process.env.AZURE_STORAGE_CONTAINER_NAME as string,
+    }),
+  ],
+  // Email sending disabled
   secret: process.env.PAYLOAD_SECRET,
   sharp,
   typescript: {
